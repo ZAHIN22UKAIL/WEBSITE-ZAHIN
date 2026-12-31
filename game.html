@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catch the Orb</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: #090909;
+      color: #f3f3f3;
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    h1 {
+      font-style: italic;
+      color: #c45cff;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .hud {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    #game-area {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 500px;
+      background-color: #101019;
+      border: 2px solid #c45cff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(196, 92, 255, 0.25);
+      touch-action: none;
+    }
+
+    #player {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 16px;
+      background-color: #c45cff;
+      border-radius: 8px;
+      box-shadow: 0 0 12px #c45cff;
+    }
+
+    .orb {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #c45cff);
+      border-radius: 50%;
+      box-shadow: 0 0 14px #c45cff;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 9, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    button {
+      background-color: #c45cff;
+      color: #090909;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #9e9ea7;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catch the Orb</h1>
+
+  <div class="hud">
+    <div>Skor: <span id="score">0</span></div>
+    <div>Nyawa: <span id="lives">3</span></div>
+  </div>
+
+  <div id="game-area">
+    <div id="player"></div>
+    <div id="overlay">
+      <p id="status-text">Tangkap bola ungu sebelum jatuh!<br>Setiap tangkapan laju sikit.</p>
+      <button id="start-btn">Mula Main</button>
+    </div>
+  </div>
+
+  <div class="hint">PC: Guna kekunci Kiri/Kanan atau gerakkan mouse. Phone: Slide jari.</div>
+
+  <script>
+    const gameArea = document.getElementById('game-area');
+    const player = document.getElementById('player');
+    const scoreEl = document.getElementById('score');
+    const livesEl = document.getElementById('lives');
+    const overlay = document.getElementById('overlay');
+    const statusText = document.getElementById('status-text');
+    const startBtn = document.getElementById('start-btn');
+
+    let score = 0;
+    let lives = 3;
+    let isPlaying = false;
+    let playerX = 170;
+    let fallSpeed = 3;
+    let spawnTimer;
+    let gameLoop;
+    let orbs = [];
+
+    function updatePlayerPosition(x) {
+      const maxX = gameArea.clientWidth - player.offsetWidth;
+      playerX = Math.max(0, Math.min(x, maxX));
+      player.style.left = playerX + 'px';
+      player.style.transform = 'none';
+    }
+
+    // Kawalan Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (!isPlaying) return;
+      if (e.key === 'ArrowLeft') updatePlayerPosition(playerX - 28);
+      if (e.key === 'ArrowRight') updatePlayerPosition(playerX + 28);
+    });
+
+    // Kawalan Mouse
+    gameArea.addEventListener('mousemove', (e) => {
+      if (!isPlaying) return;
+      const rect = gameArea.getBoundingClientRect();
+      updatePlayerPosition(e.clientX - rect.left - player.offsetWidth / 2);
+    });
+
+    // Kawalan Touch (Phone)
+    gameArea.addEventListener('touchmove', (e) => {
+      if (!isPlaying) return;
+      const rect = gameArea.getBoundingClientRect();
+      const touchX = e.touches[0].clientX - rect.left - player.offsetWidth / 2;
+      updatePlayerPosition(touchX);
+    }, { passive: true });
+
+    function spawnOrb() {
+      const orb = document.createElement('div');
+      orb.classList.add('orb');
+      const maxLeft = gameArea.clientWidth - 24;
+      orb.style.left = Math.random() * maxLeft + 'px';
+      orb.style.top = '-24px';
+      gameArea.appendChild(orb);
+      orbs.push({ el: orb, y: -24 });
+    }
+
+    function clearOrbs() {
+      orbs.forEach(o => o.el.remove());
+      orbs = [];
+    }
+
+    function endGame() {
+      isPlaying = false;
+      clearInterval(spawnTimer);
+      cancelAnimationFrame(gameLoop);
+      statusText.innerHTML = `Game Over!<br>Skor akhir kau: <strong>${score}</strong>`;
+      startBtn.textContent = 'Main Semula';
+      overlay.style.display = 'flex';
+    }
+
+    function update() {
+      if (!isPlaying) return;
+
+      const playerRect = player.getBoundingClientRect();
+
+      for (let i = orbs.length - 1; i >= 0; i--) {
+        const orbObj = orbs[i];
+        orbObj.y += fallSpeed;
+        orbObj.el.style.top = orbObj.y + 'px';
+
+        const orbRect = orbObj.el.getBoundingClientRect();
+
+        // Cek perlanggaran (tangkap)
+        if (
+          orbRect.bottom >= playerRect.top &&
+          orbRect.top <= playerRect.bottom &&
+          orbRect.right >= playerRect.left &&
+          orbRect.left <= playerRect.right
+        ) {
+          score++;
+          scoreEl.textContent = score;
+          fallSpeed = Math.min(9, 3 + score * 0.15);
+          orbObj.el.remove();
+          orbs.splice(i, 1);
+          continue;
+        }
+
+        // Cek kalau terlepas jatuh bawah
+        if (orbObj.y > gameArea.clientHeight) {
+          lives--;
+          livesEl.textContent = lives;
+          orbObj.el.remove();
+          orbs.splice(i, 1);
+
+          if (lives <= 0) {
+            endGame();
+            return;
+          }
+        }
+      }
+
+      gameLoop = requestAnimationFrame(update);
+    }
+
+    function startGame() {
+      score = 0;
+      lives = 3;
+      fallSpeed = 3;
+      scoreEl.textContent = score;
+      livesEl.textContent = lives;
+      clearOrbs();
+      overlay.style.display = 'none';
+      isPlaying = true;
+      updatePlayerPosition((gameArea.clientWidth - player.offsetWidth) / 2);
+
+      spawnTimer = setInterval(spawnOrb, 1000);
+      gameLoop = requestAnimationFrame(update);
+    }
+
+    startBtn.addEventListener('click', startGame);
+  </script>
+</body>
+</html>

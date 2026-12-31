@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labwork | Muhammad Zahin Ukail</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background: #090909;
+      color: #ffffff;
+    }
+
+    /* NAVIGATION BAR (ikut tema portfolio) */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 14px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 9, 9, 0.85);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(198, 92, 255, 0.3);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #c45cff;
+    }
+
+    .datetime-box {
+      font-size: 13px;
+      font-weight: bold;
+      color: #f3d4ff;
+      background: rgba(196, 92, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #c45cff;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    /* KONTENA UTAMA */
+    .page-wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 104px auto 0;
+      padding: 0 20px 40px;
+      flex: 1;
+    }
+
+    /* BANNER TAJUK */
+    .hero-card {
+      background: #101019;
+      border: 1px solid rgba(198, 92, 255, 0.35);
+      border-radius: 16px;
+      padding: 32px 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: #c45cff;
+      border: 1px solid #c45cff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(28px, 4vw, 44px);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-family: Georgia, serif;
+      color: #d4d4d4;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* SENARAI LAB / ASSIGNMENT */
+    .labs-section {
+      margin-top: 34px;
+    }
+
+    .labs-section h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .lab-card {
+      background: #141420;
+      border: 1px solid rgba(198, 92, 255, 0.25);
+      border-radius: 16px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-6px);
+      border-color: #c45cff;
+      box-shadow: 0 10px 25px rgba(196, 92, 255, 0.2);
+    }
+
+    .lab-card h3 {
+      color: #c45cff;
+      font-size: 19px;
+    }
+
+    .lab-meta {
+      font-size: 13px;
+      color: #d4d4d4;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .btn-lab {
+      display: inline-block;
+      text-decoration: none;
+      background: #c45cff;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-lab:hover:not(:disabled) {
+      background: #a33be0;
+      transform: scale(1.05);
+    }
+
+    .btn-disabled {
+      background: #181824;
+      color: #bbbbbb;
+      border: 1px solid rgba(198, 92, 255, 0.35);
+      cursor: not-allowed;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #101019;
+      border-top: 1px solid rgba(198, 92, 255, 0.25);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13px;
+      color: #bbbbbb;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .datetime-box {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 65px;
+        right: 20px;
+        background: #181824;
+        border: 1px solid #c45cff;
+        padding: 15px 25px;
+        border-radius: 10px;
+        gap: 14px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="logo">Zahin Ukail</div>
+    <div class="datetime-box" id="datetime">Memuat masa...</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#videos">Videos</a></li>
+      <li><a href="labwork.html" class="active">Labwork</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-card">
+      <span class="section-tag">ASSIGNMENTS</span>
+      <h1>Labwork</h1>
+      <p>Practical labs, coding exercises &amp; assignments untuk rujukan tugasan kursus.</p>
+    </section>
+
+    <section class="labs-section" aria-labelledby="labs-heading">
+      <h2 id="labs-heading">Completed Labs</h2>
+
+      <div class="labs-grid">
+        <article class="lab-card">
+          <h3>Lab 1 - Operating System</h3>
+          <p class="lab-meta">FCFS, SJF, SRTF, ROUND ROBIN, DEADLOCK &amp; VIRTUAL MEMORY</p>
+          <a href="https://zahin22ukail.github.io/KYLE/" class="btn-lab">Open Lab</a>
+        </article>
+
+        <article class="lab-card">
+          <h3>Lab 2 - Assembly &amp; Web Dev</h3>
+          <p class="lab-meta">MOTOROLA 68000, HTML, CSS &amp; JAVASCRIPT</p>
+          <a href="assignments/lab2.html" class="btn-lab">Open Lab</a>
+        </article>
+
+        <article class="lab-card">
+          <h3>Lab 3 - Networking Basics</h3>
+          <p class="lab-meta">CLOUD COMPUTING &amp; NETWORKING ARCHITECTURE</p>
+          <button type="button" class="btn-lab btn-disabled" disabled>Wait!</button>
+        </article>
+
+        <article class="lab-card">
+          <h3>Lab 4 - Coming Soon</h3>
+          <p class="lab-meta">Please Be Patient :)</p>
+          <button type="button" class="btn-lab btn-disabled" disabled>Wait!</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Copyright &copy; Muhammad Zahin Ukail (2026/2027). All Rights Reserved.
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const dtBox = document.getElementById("datetime");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      const navbar = document.getElementById("navbar");
+
+      function updateDateTime() {
+        if (!dtBox) return;
+        const now = new Date();
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+        const dayName = days[now.getDay()];
+        const dayNum = String(now.getDate()).padStart(2, "0");
+        const monthName = months[now.getMonth()];
+        const year = now.getFullYear();
+
+        const hours24 = now.getHours();
+        const ampm = hours24 >= 12 ? "PM" : "AM";
+        const hours12 = hours24 % 12 || 12;
+
+        const hh = String(hours12).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+
+        dtBox.textContent = `${dayName}, ${dayNum} ${monthName} ${year} | ${hh}:${mm}:${ss} ${ampm}`;
+      }
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => navLinks.classList.remove("active"));
+        });
+      }
+
+      if (navbar) {
+        window.addEventListener("scroll", () => {
+          navbar.classList.toggle("scrolled", window.scrollY > 50);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

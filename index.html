@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahin Ukail | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <li><a href="tangkap-buah/index.html" target="_blank" rel="noopener">Game</a></li>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <div class="logo">ZAHIN UKAIL</div>
+
+    <!-- Paparan Masa & Tarikh (JS) -->
+    <div id="datetime" class="datetime-box">Loading date & time...</div>
+
+    <!-- Menu Links -->
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#game" id="openGameNavBtn">Game</a></li>
+        <li><a href="game2.html">Game2</a></li>
+        <li><a href="assigment.html">Assignment</a></li>
+    </ul>
+
+    <!-- Hamburger Icon untuk Mobile -->
+    <div class="menu-toggle" id="menuToggle">☰</div>
+</nav>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+
+    <div class="overlay"></div>
+
+    <!-- LEFT CONTENT -->
+    <div class="left-content">
+
+        <span class="welcome">
+            Welcome To My Portfolio
+        </span>
+
+        <h1>
+            MUHAMMAD<br>
+            <span>ZAHIN</span> UKAIL
+        </h1>
+
+        <h3>
+            IT Student • Content Creator • App Developer
+        </h3>
+
+        <p>
+            Turning ideas into reality through code,<br>
+            creativity and passion.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="explore">Explore more</a>
+            <button id="openPopupBtn" class="popup-btn">Say Hello 👋</button>
+        </div>
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right-content">
+
+        <h2>
+            YOUR<br>
+            PRIVATE<br>
+            CHEF
+        </h2>
+
+        <div class="quote">
+            Dream Big,<br>
+            Work Hard.
+        </div>
+
+        <div class="contact" id="contact-section">
+            <h3>CONTACT ME:</h3>
+            <p>017-8557354</p>
+
+            <div class="socials">
+                <a href="https://instagram.com/zahin_ukail" target="_blank">◎</a>
+                <a href="mailto:muhammad.uk08@gmail.com">✉</a>
+                <a href="https://tiktok.com/@zahin22ukail" target="_blank">♪</a>
+                <a href="https://youtube.com/@zahinukail2582?si=xHxXL_dm_b-KoTp2" target="_blank">▶</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ABOUT ME SECTION -->
+<section id="about">
+    <span class="section-tag">ABOUT ME</span>
+    <h2>Who I Am?</h2>
+    <p class="about-desc">
+        Hi! My name is Muhammad Zahin Ukail. I am an IT student and content creator.
+        I enjoy learning about technology, video editing, photography and programming.
+        My goal is to improve my skills and create something meaningful.
+    </p>
+</section>
+
+<!-- MY SKILLS SECTION -->
+<section id="skills">
+    <span class="section-tag">MY SKILLS</span>
+    <h2>What I Have Learned</h2>
+    <p class="skills-subtitle">Here are some skills that I have learned.</p>
+
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon">🎬</div>
+            <h3>Video Editing</h3>
+            <p>Editing videos and creating content.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📷</div>
+            <h3>Photography</h3>
+            <p>Taking and editing photographs.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Programming</h3>
+            <p>Learning HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Creating designs using Canva.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MESSAGE POP-UP (MODAL) -->
+<div id="popupModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="closePopupBtn">&times;</span>
+        <h2>Hello & Welcome! 🎉</h2>
+        <p id="greetingMessage">Terima kasih kerana melawat portfolio saya.</p>
+        <button id="okPopupBtn" class="modal-ok-btn">Okay, Got it!</button>
+    </div>
+</div>
+
+<!-- LINK JAVASCRIPT -->
+<script src="script.js"></script>
+
+<!-- VERTICAL VIDEOS SECTION -->
+<section id="videos">
+    <span class="section-tag">MY VIDEOS</span>
+    <h2> Content</h2>
+    <p class="videos-subtitle">videos from my collection.</p>
+
+    <div class="videos-grid">
+        <div class="video-card">
+            <video controls preload="metadata" playsinline>
+                <source src="KELAS CANCEL.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>POV:KELAS CANCEL</h3>
+            <p></p>
+        </div>
+
+        <div class="video-card">
+            <video controls preload="metadata" playsinline>
+                <source src="LAST MINIT.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>POV:BAGITAHU LAST MINIT</h3>
+            <p>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GAME MODAL (TANGKAP BUAH) -->
+<div id="gameModal" class="game-modal" aria-hidden="true">
+    <div class="game-modal-box">
+        <div class="game-modal-header">
+            <span>🎮 Tangkap Buah</span>
+            <div class="game-modal-actions">
+                <a href="tangkap-buah/index.html" target="_blank" rel="noopener" class="game-ext-link">Buka Penuh</a>
+                <button type="button" id="closeGameModalBtn" class="game-close-btn" aria-label="Tutup">&times;</button>
+            </div>
+        </div>
+        <iframe id="gameFrame" data-src="tangkap-buah/index.html" title="Tangkap Buah" loading="lazy"></iframe>
+    </div>
+</div>
+</body>
+</html>

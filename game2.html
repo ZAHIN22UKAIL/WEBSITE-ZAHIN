@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refleks Kilat</title>
+  <link rel="stylesheet" href="game2.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Refleks Kilat</h1>
+    <div class="hud">
+      <span>Masa: <strong id="time">30</strong>s</span>
+      <span>Skor: <strong id="score">0</strong></span>
+      <span>Combo: <strong id="combo">x1</strong></span>
+      <span>Rekod: <strong id="best">0</strong></span>
+    </div>
+
+    <div class="arena" id="arena">
+      <button class="target" id="target" type="button" aria-label="Sasaran"></button>
+      <div class="overlay" id="overlay">
+        <p id="statusText">Tekan sasaran secepat mungkin</p>
+        <button class="btn" id="startBtn" type="button">Mula</button>
+      </div>
+    </div>
+
+    <p class="hint">Klik atau sentuh sasaran sebelum ia mengecil dan hilang</p>
+  </div>
+
+  <script src="game2.js"></script>
+</body>
+</html>

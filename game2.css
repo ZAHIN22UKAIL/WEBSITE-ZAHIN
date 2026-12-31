@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background-color: #090909;
+  color: #f4f4f8;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  font-style: italic;
+  color: #c45cff;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background-color: #101019;
+  border: 1px solid rgba(196, 92, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.hud strong {
+  color: #c45cff;
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  background: radial-gradient(circle at center, #101019 0%, #090909 75%);
+  border: 2px solid #c45cff;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(196, 92, 255, 0.18);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.target {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid #f4f4f8;
+  background: radial-gradient(circle at 30% 30%, #e4a8ff, #c45cff 65%, #5b1885);
+  box-shadow: 0 0 18px rgba(196, 92, 255, 0.75);
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(1);
+  display: none;
+}
+
+.target.active {
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 9, 0.82);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+#statusText {
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.btn {
+  padding: 10px 28px;
+  background-color: #c45cff;
+  color: #090909;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #a0a0b5;
+  font-style: italic;
+}

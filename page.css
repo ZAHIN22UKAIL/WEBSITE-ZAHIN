@@ -1,0 +1,28 @@
+body {
+    background-color:beige;
+}
+
+
+
+
+
+
+
+h1 {
+    color:darkblue;
+    text-align: center;
+    font-size: 50px;
+}
+
+button {
+    background-color: black;
+    color:gold;
+    padding: 12px 30px;
+    border-radius:16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: gold;
+    color: black;
+}
